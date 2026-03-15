@@ -15,7 +15,13 @@ module.exports = grammar({
     source_file: ($) => repeat(choice($.rule, $.comment, /\n/)),
 
     rule: ($) =>
-      seq($.rulename, $.defined_as, repeat($._c_wsp), $.alternation, repeat($._c_wsp)),
+      seq(
+        $.rulename,
+        $.defined_as,
+        repeat($._c_wsp),
+        $.alternation,
+        repeat($._c_wsp),
+      ),
 
     rulename: (_) => /[A-Za-z][A-Za-z0-9-]*/,
 
@@ -27,11 +33,7 @@ module.exports = grammar({
     _c_wsp: ($) => choice(/[ \t]/, $._continuation),
 
     // Newline (or comment + newline) followed by whitespace = continuation
-    _continuation: ($) =>
-      choice(
-        /\n[ \t]/,
-        seq($.comment, /[ \t]/),
-      ),
+    _continuation: ($) => choice(/\n[ \t]/, seq($.comment, /[ \t]/)),
 
     alternation: ($) =>
       seq(
@@ -44,8 +46,7 @@ module.exports = grammar({
 
     repetition: ($) => seq(optional($.repeat), $.element),
 
-    repeat: (_) =>
-      token(choice(/[0-9]+/, seq(/[0-9]*/, "*", /[0-9]*/))),
+    repeat: (_) => token(choice(/[0-9]+/, seq(/[0-9]*/, "*", /[0-9]*/))),
 
     element: ($) =>
       choice(
@@ -73,8 +74,7 @@ module.exports = grammar({
         ),
       ),
 
-    num_val: ($) =>
-      seq("%", choice($.bin_val, $.dec_val, $.hex_val)),
+    num_val: ($) => seq("%", choice($.bin_val, $.dec_val, $.hex_val)),
 
     bin_val: (_) =>
       token.immediate(
