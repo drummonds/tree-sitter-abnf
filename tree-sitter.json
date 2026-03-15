@@ -1,0 +1,30 @@
+{
+  "grammars": [
+    {
+      "name": "abnf",
+      "camelcase": "Abnf",
+      "scope": "source.abnf",
+      "path": ".",
+      "file-types": [
+        "abnf"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for ABNF (RFC 5234 / RFC 7405)",
+    "links": {
+      "repository": "https://codeberg.org/hum3/tree-sitter-abnf.git"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

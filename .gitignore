@@ -1,2 +1,5 @@
 .vscode
 .tasks/
+node_modules/
+build/
+docs/*.html

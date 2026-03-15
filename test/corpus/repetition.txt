@@ -1,0 +1,86 @@
+===
+Specific repetition
+===
+
+octet = 8BIT
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (repeat)
+          (element
+            (core_rulename)))))))
+
+===
+Variable repetition
+===
+
+digits = 1*DIGIT
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (repeat)
+          (element
+            (core_rulename)))))))
+
+===
+Optional group
+===
+
+foo = [bar]
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (option
+              (alternation
+                (concatenation
+                  (repetition
+                    (element
+                      (rulename))))))))))))
+
+===
+Parenthesised group
+===
+
+foo = (bar baz)
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (group
+              (alternation
+                (concatenation
+                  (repetition
+                    (element
+                      (rulename)))
+                  (repetition
+                    (element
+                      (rulename))))))))))))

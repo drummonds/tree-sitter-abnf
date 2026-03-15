@@ -1,0 +1,111 @@
+===
+Hex numeric value
+===
+
+CRLF-seq = %x0D.0A
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (num_val
+              (hex_val))))))))
+
+===
+Decimal numeric value
+===
+
+linefeed = %d10
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (num_val
+              (dec_val))))))))
+
+===
+Binary numeric value
+===
+
+one = %b1
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (num_val
+              (bin_val))))))))
+
+===
+Hex value range
+===
+
+visible = %x21-7E
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (num_val
+              (hex_val))))))))
+
+===
+Prose value
+===
+
+foo = <as defined elsewhere>
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (prose_val)))))))
+
+===
+Case-sensitive string
+===
+
+keyword = %s"GET"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))

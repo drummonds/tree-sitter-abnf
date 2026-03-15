@@ -1,0 +1,135 @@
+===
+Simple rule
+===
+
+rulename = "value"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+Rule with alternation
+===
+
+foo = "bar" / "baz"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val))))
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+Rule with concatenation
+===
+
+command = "GET" SP path
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))
+        (repetition
+          (element
+            (core_rulename)))
+        (repetition
+          (element
+            (rulename)))))))
+
+===
+Incremental alternative
+===
+
+foo =/ "extra"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+Comment
+===
+
+; this is a comment
+
+---
+
+(source_file
+  (comment))
+
+===
+Continuation line
+===
+
+start =
+     ALPHA
+   / SP
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (core_rulename))))
+      (concatenation
+        (repetition
+          (element
+            (core_rulename)))))))
+
+===
+Inline comment after rule
+===
+
+start = ALPHA  ; a letter
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (core_rulename))))))
+  (comment))

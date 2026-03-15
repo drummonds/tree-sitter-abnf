@@ -1,0 +1,23 @@
+{
+  "name": "tree-sitter-abnf",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for ABNF (RFC 5234 / RFC 7405)",
+  "main": "bindings/node",
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/hum3/tree-sitter-abnf.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "abnf",
+    "rfc5234"
+  ],
+  "dependencies": {
+    "nan": "^2.18.0"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.7"
+  }
+}
