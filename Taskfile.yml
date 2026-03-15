@@ -11,9 +11,21 @@ tasks:
     cmds:
       - npx tree-sitter test
 
+  fmt:
+    desc: Format grammar.js
+    cmds:
+      - npx prettier --write grammar.js
+
+  vet:
+    desc: Lint grammar.js
+    cmds:
+      - npx prettier --check grammar.js
+
   check:
     desc: Generate and test
     cmds:
+      - task: fmt
+      - task: vet
       - task: generate
       - task: test
 
